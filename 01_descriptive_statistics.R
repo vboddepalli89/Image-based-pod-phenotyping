@@ -39,7 +39,7 @@ library(broom.mixed)
 library(performance)
 
 # Set working directory and create output directories
-setwd("C:/Users/naresh89/Desktop/pod_gwas_analysis")
+# Run from the repository root. Inputs are read from data/ and outputs are written to output/.
 dir.create("pod_analysis_results", showWarnings = FALSE)
 dir.create("pod_analysis_results/plots", showWarnings = FALSE)
 dir.create("pod_analysis_results/tables", showWarnings = FALSE)
@@ -47,7 +47,7 @@ dir.create("pod_analysis_results/blues", showWarnings = FALSE)
 dir.create("pod_analysis_results/reports", showWarnings = FALSE)
 
 # Data directory
-data_dir <- "C:/Users/naresh89/Desktop/poddata"
+data_dir <- file.path("data", "poddata")
 
 cat("=== Pod Phenotype Data Analysis ===\n")
 cat("Starting comprehensive analysis...\n\n")

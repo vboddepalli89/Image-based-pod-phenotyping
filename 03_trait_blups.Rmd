@@ -23,7 +23,8 @@ getwd()
 
 ```{r}
 #read data
-pheno <- pod_morphological traits_2224
+# Raw pod trait data (Supplemental Table 1), saved as CSV in data/
+pheno <- read.csv(file.path("data", "pod_morphological_traits_2224.csv"))
 
 #head(leaf_df)
 #length(unique(pheno$geno))
@@ -138,10 +139,11 @@ row_totals <- colSums(variance_table[,2:ncol(variance_table)])
 variance_table[nrow(variance_table) + 1, ] <- c(a = "Totals", as.list(row_totals))
 
 #save
-write.csv(final_data,"C:\\Users\\naresh89\\Desktop\\My projects\\gwas\\pod_prediction\\Zaki\\final data\\blups\\blups_PL.csv", row.names = F)
+dir.create(file.path("output", "blups"), recursive = TRUE, showWarnings = FALSE)
+write.csv(final_data,file.path("output", "blups", "blups_PL.csv"), row.names = F)
 
-write.csv( descriptive_stats, "C:\\Users\\naresh89\\Desktop\\My projects\\gwas\\pod_prediction\\Zaki\\final data\\blups\\summary_PL.csv", row.names = F)
-write.csv(variance_table, "C:\\Users\\naresh89\\Desktop\\My projects\\gwas\\pod_prediction\\Zaki\\final data\\blups\\variance_table_PL.csv", row.names = F)
+write.csv( descriptive_stats, file.path("output", "blups", "summary_PL.csv"), row.names = F)
+write.csv(variance_table, file.path("output", "blups", "variance_table_PL.csv"), row.names = F)
 
 end_time <- Sys.time()
 print(paste0("This code took long: ", end_time-start_time))

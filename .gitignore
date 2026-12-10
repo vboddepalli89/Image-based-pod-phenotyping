@@ -1,0 +1,26 @@
+# R session files
+.Rhistory
+.Rapp.history
+.RData
+.RDataTmp
+.Ruserdata
+.Rproj.user/
+.Renviron
+
+# knitr / R Markdown
+*_cache/
+*_files/
+*.utf8.md
+*.knit.md
+*.html
+
+# Input data and results are not tracked
+data/*
+!data/README.md
+output/
+pod_analysis_results/
+GAPIT.*
+
+# OS files
+.DS_Store
+Thumbs.db

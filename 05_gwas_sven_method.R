@@ -1,4 +1,6 @@
-file_path <- "C:\\Users\\naresh89\\Desktop\\My projects\\gwas\\pod phenotyping\\pod_phenotyping_manuscript\\GWAS\\SVEN\\pod.txt"
+# Run from the repository root. Inputs are read from data/ and outputs are written to output/.
+dir.create("output", showWarnings = FALSE)
+file_path <- file.path("data", "pod.txt")
 gz_file_path <- paste0(file_path, ".gz")
 
 # Use gzfile to compress
@@ -11,7 +13,7 @@ cat("File compressed to:", gz_file_path, "\n")
 
 library(Matrix) # To create sparse matrices
 getwd()
-snp = read.table("pod.txt.gz",header=T)
+snp = read.table(gz_file_path,header=T)
 dim(snp)
 snp$X.Marker.
 X = as.matrix(snp[,-1])
@@ -21,7 +23,7 @@ mx = colMeans(X) > 0.05
 Z = Matrix(X[,mx],sparse = T)
 
 rownames(Z) <- snp$X.Marker.
-saveRDS(Z,file="zmat_sparse.rds")
+saveRDS(Z,file=file.path("output", "zmat_sparse.rds"))
 
 ##################
 library(Matrix)
@@ -31,11 +33,11 @@ library(doParallel) # For parallelizing on Linux/Unix machines
 registerDoMC(cores = 1)
 
 # Load the BLUPs
-yy = read.csv("blues.csv _phenotype.csv")
+yy = read.csv(file.path("data", "blues.csv _phenotype.csv"))
 str(yy)
 dim(yy)
 dim(Z)
-Z = readRDS("zmat_sparse.rds")
+Z = readRDS(file.path("output", "zmat_sparse.rds"))
 all.equal(rownames(Z),yy$Taxa)
 Y = yy
 
@@ -52,7 +54,7 @@ fits = foreach(ii = 2:ncol(Y),.packages = c("bravo","Matrix")) %dopar%
     return(fit)
   }
 # save the result
-saveRDS(object = fits,file="GWAS-results-1.rds")
+saveRDS(object = fits,file=file.path("output", "GWAS-results-1.rds"))
 
 rm(fits)
 
@@ -61,7 +63,7 @@ rm(fits)
 library("bravo")
 
 # We need the marker matrix to get the SNP names
-Z = readRDS("zmat_sparse.rds")
+Z = readRDS(file.path("output", "zmat_sparse.rds"))
 
 snp.names = colnames(Z)
 

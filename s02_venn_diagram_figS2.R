@@ -14,8 +14,8 @@ suppressPackageStartupMessages({
 })
 
 # ---- Inputs ----
-infile  <- "methods comparision_2.csv"   # path to your file
-out_dir <- "gwas_overlap_outputs"        # folder for outputs
+infile  <- file.path("data", "methods comparision_2.csv")
+out_dir <- file.path("output", "gwas_overlap_outputs")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 # ---- Read + normalize column names ----

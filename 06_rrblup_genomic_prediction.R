@@ -1,4 +1,5 @@
-setwd("C:/Users/naresh89/Desktop/My projects/gwas/pod phenotyping/pod_phenotyping_manuscript/genomic prediction/weilv9/blups")
+# Run from the repository root. Inputs are read from data/ and outputs are written to output/.
+dir.create("output", showWarnings = FALSE)
 
 library(rrBLUP)
 library(Matrix)
@@ -9,10 +10,10 @@ library(grid)
 library(stringr)
 
 # Load Phenotypes (Use check.names=FALSE to preserve underscores)
-phenotypes <- read.table("pod_blups.txt", header = TRUE, sep = "\t", check.names = FALSE)
+phenotypes <- read.table(file.path("data", "pod_blups.txt"), header = TRUE, sep = "\t", check.names = FALSE)
 
 # Load Genotypes (17k SNPs)
-genotypes <- read.table("pod_numerical.txt", header = TRUE, sep = "\t", check.names = FALSE)
+genotypes <- read.table(file.path("data", "pod_numerical.txt"), header = TRUE, sep = "\t", check.names = FALSE)
 
 # 2. Data Processing
 # ------------------------------------------------------------------------------
@@ -116,7 +117,7 @@ for (trait in traits) {
 
 # Compile Results
 cv_df <- do.call(rbind, cv_results)
-write.csv(cv_df, "rrBLUP_Full_Results_with_Coincidence.csv", row.names = FALSE)
+write.csv(cv_df, file.path("output", "rrBLUP_Full_Results_with_Coincidence.csv"), row.names = FALSE)
 # 4. CALCULATE GEBVs FOR ALL LINES (NEW SECTION)
 # ------------------------------------------------------------------------------
 cat("\nCalculating Final GEBVs for all lines using full dataset...\n")
@@ -152,7 +153,7 @@ for (trait in traits) {
 }
 
 # Save GEBVs to CSV
-write.csv(gebv_results, "GEBV_All_Lines_Predicted.csv", row.names = FALSE)
+write.csv(gebv_results, file.path("output", "GEBV_All_Lines_Predicted.csv"), row.names = FALSE)
 cat("GEBV calculation complete. Saved to 'GEBV_All_Lines_Predicted.csv'\n")
 
 # 4. Summarize Data for Plotting
@@ -166,8 +167,7 @@ summary_stats <- cv_df %>%
     Mean_Common = mean(Common_N, na.rm = TRUE),
     .groups = 'drop'
   )
-# Save to your current working directory
-write.csv(summary_stats, "Mungbean_GP_Summary_Stats.csv", row.names = FALSE)
+write.csv(summary_stats, file.path("output", "Mungbean_GP_Summary_Stats.csv"), row.names = FALSE)
 ####plot
              trait_mapping <- data.frame(
   original = c("pod curvature_Image", "pod curvature_manual", 
@@ -222,7 +222,7 @@ panel_b <- ggplot(plot_data, aes(x = short_name, y = Mean_Coincidence, fill = me
   theme(legend.position = "none", axis.text.x = element_text(angle = 45, hjust = 1))
 
 # Save as PNG
-png("Final_Publication_Figure.png", width = 12, height = 8, units = "in", res = 300)
+png(file.path("output", "Final_Publication_Figure.png"), width = 12, height = 8, units = "in", res = 300)
 grid.arrange(panel_a, panel_b, nrow = 2)
 dev.off()
 

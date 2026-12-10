@@ -1,7 +1,7 @@
 # Image-based high-throughput phenotyping enables genetic analyses of pod morphological traits in mung bean (*Vigna radiata* (L.) R. Wilczek)
 
 ## Overview
-This repository accompanies the manuscript **"Image-based high-throughput phenotyping enables genetic analyses of pod morphological traits in mung bean (*Vigna radiata* (L.) R. Wilczek)"**, conditionally accepted in *G3: Genes|Genomes|Genetics*. It provides all R scripts used for statistical analyses, genome-wide association mapping (GWAS), and genomic prediction (GP).
+This repository accompanies the manuscript **"Image-based high-throughput phenotyping enables genetic analyses of pod morphological traits in mung bean (*Vigna radiata* (L.) R. Wilczek)"**, published in *G3: Genes|Genomes|Genetics* 16(6): jkag106 ([doi:10.1093/g3journal/jkag106](https://doi.org/10.1093/g3journal/jkag106)). It provides all R scripts used for statistical analyses, genome-wide association mapping (GWAS), and genomic prediction (GP).
 
 ## Technical Summary of the Study
 To overcome the bottlenecks of manual phenotyping in legume breeding, we developed a high-throughput image-based phenotyping pipeline to quantify complex pod morphological traits (length, width, curvature, and seed number) across the Iowa Mungbean Diversity (IMD) panel. 
@@ -24,6 +24,15 @@ To overcome the bottlenecks of manual phenotyping in legume breeding, we develop
 | `05_gwas_sven_method.R` | Executes the SVEN GWAS method for comparison with GAPIT results. |
 | `06_rrblup_genomic_prediction.R` | Conducts genomic prediction (GP) using rrBLUP and evaluates predictive accuracy via 10-fold cross-validation. |
 | `s02_venn_diagram_figS2.R` | Generates Venn diagrams for overlapping significant SNPs across GWAS models (Generates Supplementary Figure S2). |
+
+---
+
+## Running the Scripts
+1. Clone the repository and open R with the repository root as the working directory (for example, open the folder as an RStudio project).
+2. Place the input files listed in [`data/README.md`](data/README.md) in the `data/` folder.
+3. Run the scripts in numerical order. Each script reads from `data/` and writes results to `output/`, which is created if it does not exist.
+
+Neither `data/` contents nor `output/` are tracked in git.
 
 ---
 
@@ -57,8 +66,11 @@ All analyses were performed using R (version 4.2.0 or later). Key packages and v
 
 ## Citation
 If you use the data, code, or pipeline in this repository, please cite:
-> Boddepalli, V. N., Jubery, T., Cannon, S., Dutta, S., Ganapathysubramanyan, B., & Singh, A. (2026). Image-based high-throughput phenotyping enables genetic analyses of pod morphological traits in mung bean (*Vigna radiata* (L.) R. Wilczek). *G3: Genes|Genomes|Genetics*. [Link to be added upon publication]
+> Boddepalli, V. N., Jubery, T. Z., Cannon, S. B., Farmer, A. D., Dutta, S., Ganapathysubramanian, B., & Singh, A. (2026). Image-based high-throughput phenotyping enables genetic analyses of pod morphological traits in mung bean (*Vigna radiata* (L.) R. Wilczek). *G3: Genes|Genomes|Genetics*, 16(6), jkag106. https://doi.org/10.1093/g3journal/jkag106
+
+## License
+Code in this repository is released under the [MIT License](LICENSE).
 
 ## Contact
 **Venkata Naresh Boddepalli** Department of Agronomy, Iowa State University  
-Email: [Insert your email address here]
+Email: naresh@iastate.edu
